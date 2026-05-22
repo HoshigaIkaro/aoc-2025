@@ -1,0 +1,14 @@
+[package]
+name = "aoc-2025"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "aoc-cli"
+path = "src/main.rs"
+
+[lib]
+name = "aoc"
+
+[dependencies]
+owo-colors = "4.3.0"
