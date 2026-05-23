@@ -1,7 +1,4 @@
-use std::{
-    collections::HashMap,
-    io::Read,
-};
+use std::{collections::HashMap, io::Read};
 
 pub fn run() {
     let mut file = std::fs::File::open("data/day_08.txt").unwrap();
@@ -33,6 +30,7 @@ fn distance(a: Position, b: Position) -> f64 {
     (total as f64).sqrt()
 }
 
+#[allow(clippy::upper_case_acronyms)]
 struct DSU {
     parents: HashMap<Position, Position>,
     sizes: HashMap<Position, u64>,

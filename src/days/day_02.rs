@@ -26,11 +26,13 @@ fn is_invalid(number: f64) -> bool {
 fn is_invalid_str_t(number: &str) -> bool {
     let len = number.len();
     let bnumber = number.as_bytes();
-    (1..len / 2 + 1).filter(|size| len % size == 0).any(|size| {
-        let mut chunks = bnumber.chunks(size);
-        let first = chunks.next().unwrap();
-        chunks.all(|new_chunk| first == new_chunk)
-    })
+    (1..len / 2 + 1)
+        .filter(|size| len.is_multiple_of(*size))
+        .any(|size| {
+            let mut chunks = bnumber.chunks(size);
+            let first = chunks.next().unwrap();
+            chunks.all(|new_chunk| first == new_chunk)
+        })
 }
 
 pub fn part_one(input: &str) -> u64 {

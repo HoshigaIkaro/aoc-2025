@@ -18,25 +18,21 @@ pub fn part_one(input: &str) -> u64 {
         .split_whitespace()
         .map(|c| vec![c])
         .collect();
-    // println!("{problems:?}");
     for line in lines {
         for (idx, val) in line.split_whitespace().enumerate() {
             problems[idx].push(val)
         }
     }
-    // println!("{problems:?}");
     problems
         .iter()
         .map(|p| {
             let n = p.len();
             let seq = p.iter().take(n - 1).map(|c| c.parse::<u64>().unwrap());
-            let ans = match p[n - 1] {
+            match p[n - 1] {
                 "*" => seq.product::<u64>(),
                 "+" => seq.sum::<u64>(),
                 _ => unreachable!(),
-            };
-            // println!("{ans}");
-            ans
+            }
         })
         .sum::<u64>()
 }
@@ -52,7 +48,7 @@ pub fn part_two(input: &str) -> u64 {
     let len = grid.len();
     let (grid, last) = grid.split_at_mut(len - 1);
     let ops: Vec<char> = last
-        .into_iter()
+        .iter_mut()
         .next()
         .unwrap()
         .filter(|c| !c.is_whitespace())
@@ -68,7 +64,6 @@ pub fn part_two(input: &str) -> u64 {
                 .sum::<u64>()
         })
         .collect();
-    // println!("{new_grid:?}");
     new_grid
         .split(|c| *c == 0)
         .zip(ops)

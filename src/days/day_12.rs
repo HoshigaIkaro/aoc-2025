@@ -16,13 +16,13 @@ fn get_area(p: &[&str]) -> u64 {
 
 pub fn part_one(input: &str) -> u64 {
     let s: Vec<_> = input.lines().collect();
-    let split: Vec<&[&str]> = s.split(|c| *c == "").collect();
+    let split: Vec<&[&str]> = s.split(|c| c.is_empty()).collect();
     let (pieces, trees) = split.split_at(split.len() - 1);
     let areas: Vec<u64> = pieces.iter().map(|p| get_area(p)).collect();
     let mut total = 0;
     for tree in trees[0] {
         let (size, nums) = tree.split_once(": ").unwrap();
-        let (l, w) = size.split_once("x").unwrap();
+        let (l, w) = size.split_once('x').unwrap();
         let size: u64 = l.parse::<u64>().unwrap() * w.parse::<u64>().unwrap();
         let total_required_area: u64 = nums
             .split_whitespace()

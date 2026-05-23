@@ -1,7 +1,4 @@
-use std::{
-    collections::HashMap,
-    io::Read,
-};
+use std::{collections::HashMap, io::Read};
 
 pub fn run() {
     let mut file = std::fs::File::open("data/day_11.txt").unwrap();
@@ -13,13 +10,6 @@ pub fn run() {
     println!("{res_two}");
 }
 pub fn part_one(input: &str) -> u64 {
-    let mut mapping: HashMap<&str, Vec<&str>> = HashMap::new();
-    for line in input.lines() {
-        let (source, dests) = line.split_once(':').unwrap();
-        let dests: Vec<&str> = dests.split_whitespace().collect();
-        mapping.insert(source, dests);
-    }
-    let mut visited: HashMap<&str, u64> = HashMap::new();
     fn helper<'a>(
         current: &'a str,
         mapping: &HashMap<&'a str, Vec<&'a str>>,
@@ -33,22 +23,23 @@ pub fn part_one(input: &str) -> u64 {
             let mut total = 0;
             for child in &mapping[&current] {
                 let val = helper(child, mapping, visited);
-                total += val
+                total += val;
             }
             visited.insert(current, total);
             total
         }
     }
-    helper("you", &mapping, &mut visited)
-}
-pub fn part_two(input: &str) -> u64 {
     let mut mapping: HashMap<&str, Vec<&str>> = HashMap::new();
     for line in input.lines() {
         let (source, dests) = line.split_once(':').unwrap();
         let dests: Vec<&str> = dests.split_whitespace().collect();
         mapping.insert(source, dests);
     }
-    let mut visited: HashMap<(&str, bool, bool), u64> = HashMap::new();
+    let mut visited: HashMap<&str, u64> = HashMap::new();
+
+    helper("you", &mapping, &mut visited)
+}
+pub fn part_two(input: &str) -> u64 {
     fn helper<'a>(
         current: &'a str,
         mapping: &HashMap<&'a str, Vec<&'a str>>,
@@ -71,11 +62,20 @@ pub fn part_two(input: &str) -> u64 {
                     fft = true;
                 }
                 let val = helper(child, mapping, visited, dac, fft);
-                total += val
+                total += val;
             }
             visited.insert((current, dac, fft), total);
             total
         }
     }
+
+    let mut mapping: HashMap<&str, Vec<&str>> = HashMap::new();
+    for line in input.lines() {
+        let (source, dests) = line.split_once(':').unwrap();
+        let dests: Vec<&str> = dests.split_whitespace().collect();
+        mapping.insert(source, dests);
+    }
+    let mut visited: HashMap<(&str, bool, bool), u64> = HashMap::new();
+
     helper("svr", &mapping, &mut visited, false, false)
 }

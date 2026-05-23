@@ -85,7 +85,7 @@ fn explore(
         let val = left_val + right_val;
         visited.insert(current, val);
         val
-    } else if y < grid.max_y - 1{
+    } else if y < grid.max_y - 1 {
         let val = explore(grid, (y + 1, x), visited);
         visited.insert(current, val);
         val

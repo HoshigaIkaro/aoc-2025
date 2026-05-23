@@ -59,7 +59,7 @@ pub fn part_one(input: &str) -> u64 {
             for light in parse_button(button) {
                 if let Some(val) = light_to_buttons.get_mut(&light) {
                     val.insert(idx);
-                };
+                }
             }
         }
         // println!("{:?}", light_to_buttons);
