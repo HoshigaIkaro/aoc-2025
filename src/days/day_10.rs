@@ -3,8 +3,7 @@ use std::{
     io::Read,
 };
 
-use good_lp::{Expression, Solution, SolverModel, constraint, microlp, variable, variables};
-use itertools::Itertools;
+use good_lp::{Expression, Solution, SolverModel, constraint, microlp, variables};
 
 pub fn run() {
     let mut file = std::fs::File::open("data/day_10.txt").unwrap();
