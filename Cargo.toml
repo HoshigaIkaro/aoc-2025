@@ -12,3 +12,5 @@ name = "aoc"
 
 [dependencies]
 owo-colors = "4.3.0"
+itertools = "0.14.0"
+good_lp = { version = "1.15.1", features = ["microlp"], default-features = false}
